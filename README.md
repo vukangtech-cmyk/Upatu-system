@@ -1,0 +1,35 @@
+# Upatu Automation System
+
+Mfumo wa upatu (rotating savings) kwa wafanyakazi 11. Kila mwezi kila mwanachama anachangia TZS 300,000; mwanachama mmoja kwa zamu anapokea TZS 3,300,000; wote wanapata ujumbe.
+
+## Kanuni muhimu za muundo
+
+1. **Hatuhifadhi namba za kadi.** Kadi/Mobile Money zinaunganishwa kupitia mtoa huduma wa malipo mwenye leseni (mfano Selcom, AzamPay, ClickPesa, DPO, Flutterwave). Sisi tunahifadhi `provider_token` tu.
+2. **Hatushiki pesa wenyewe.** Makusanyo na malipo yanapita kwa mtoa huduma mwenye leseni ya Benki Kuu ya Tanzania (BoT). Mfumo huu ni daftari (ledger), ratiba na arifa.
+3. **Idhini ya maandishi** ya kila mwanachama (mandate) kabla ya makato ya kiotomatiki.
+4. Pesa zote ni nambari kamili za TZS (hakuna decimals).
+
+## Mzunguko
+
+- Wanachama 11 = miezi 11 ya malipo (kila mmoja anapokea mara moja). Ukitaka miezi 12, ongeza mwanachama wa 12 (au mwezi wa akiba).
+- Mpangilio wa zamu unaamuliwa mwanzo kwa kura (seed inarekodiwa ili iweze kuthibitishwa) na hauwezi kubadilishwa mzunguko ukishaanza.
+
+## Muundo
+
+```
+backend/src/Rotation.php        # kutengeneza ratiba ya zamu
+backend/tests/RotationTest.php  # test ya haraka (php backend/tests/RotationTest.php)
+backend/config.example.php      # mipangilio (nakili kuwa config.php)
+database/schema.sql             # MariaDB
+docs/                           # nyaraka
+frontend/                       # (hatua zijazo) React UI
+```
+
+## Hatua zijazo
+
+1. Chagua mtoa huduma wa malipo na upate sandbox
+2. API: usajili, mandate, dashboard
+3. Scheduler (cron) ya makato na malipo + retry
+4. Arifa (SMS/WhatsApp)
+5. UI ya kipekee (React)
+6. Mkataba wa wanachama na ushauri wa kisheria/BoT
