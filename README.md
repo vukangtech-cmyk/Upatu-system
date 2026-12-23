@@ -17,19 +17,31 @@ Mfumo wa upatu (rotating savings) kwa wafanyakazi 11. Kila mwezi kila mwanachama
 ## Muundo
 
 ```
-backend/src/Rotation.php        # kutengeneza ratiba ya zamu
-backend/tests/RotationTest.php  # test ya haraka (php backend/tests/RotationTest.php)
+backend/src/Rotation.php        # ratiba ya zamu (kura ya uwazi)
+backend/src/SlotProcessor.php   # injini: makusanyo, retry, payout, arifa
+backend/src/CycleAdmin.php      # kuunda/kuwasha mzunguko kwa usalama
+backend/src/WebhookHandler.php  # callback ya AzamPay (inahakikiwa kwa status API)
+backend/src/Payments/           # PaymentGateway + AzamPayGateway (sandbox)
+backend/src/Store/              # PdoStore (MariaDB) + InMemoryStore
+backend/bin/run.php             # cron
+backend/bin/cycle.php           # CLI ya msimamizi
+backend/public/webhook.php      # endpoint ya callback
+backend/tests/run-all.sh        # test zote
 backend/config.example.php      # mipangilio (nakili kuwa config.php)
 database/schema.sql             # MariaDB
 docs/                           # nyaraka
 frontend/                       # (hatua zijazo) React UI
 ```
 
+## Hali ya mradi
+
+Imekamilika: ratiba ya zamu, AzamPay (sandbox), scheduler yenye retry na ulinzi dhidi ya makato mara mbili, callback iliyohakikiwa, CLI ya msimamizi, test.
+Angalia [docs/OPERATIONS.md](docs/OPERATIONS.md) kwa uendeshaji na mambo ya wazi.
+
 ## Hatua zijazo
 
-1. Chagua mtoa huduma wa malipo na upate sandbox
-2. API: usajili, mandate, dashboard
-3. Scheduler (cron) ya makato na malipo + retry
-4. Arifa (SMS/WhatsApp)
-5. UI ya kipekee (React)
-6. Mkataba wa wanachama na ushauri wa kisheria/BoT
+1. Thibitisha na AzamPay: payout (createtransfer), callback rasmi, makato ya mara kwa mara
+2. SMS halisi (Beem / NextSMS)
+3. API ya wanachama (usajili, idhini ya makato, dashboard)
+4. UI ya kipekee (React)
+5. Mkataba wa wanachama na ushauri wa kisheria/BoT

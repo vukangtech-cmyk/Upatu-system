@@ -15,7 +15,9 @@ CREATE TABLE payment_methods (
   id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   member_id      INT UNSIGNED NOT NULL,
   provider       VARCHAR(40)  NOT NULL,         -- mf. selcom, azampay
-  provider_token VARCHAR(255) NOT NULL,
+  provider_token VARCHAR(255) NULL,             -- kwa kadi: token ya mtoa huduma (si namba ya kadi)
+  msisdn         VARCHAR(20)  NULL,             -- kwa mobile money: 2557XXXXXXXX
+  operator       VARCHAR(20)  NULL,             -- Mpesa | Tigo | Airtel | Halopesa | Azampesa
   kind           ENUM('card','mobile_money','bank') NOT NULL,
   label          VARCHAR(60)  NULL,             -- mf. "Visa **** 4417"
   created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -61,6 +63,7 @@ CREATE TABLE contributions (
   amount       INT UNSIGNED NOT NULL,
   status       ENUM('pending','succeeded','failed') NOT NULL DEFAULT 'pending',
   provider_ref VARCHAR(120) NULL,
+  external_id  VARCHAR(128) NULL UNIQUE,        -- id yetu ya idempotency kwa AzamPay
   attempts     TINYINT UNSIGNED NOT NULL DEFAULT 0,
   updated_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   UNIQUE (slot_id, member_id),                  -- hakuna makato mara mbili

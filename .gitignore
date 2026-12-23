@@ -3,3 +3,4 @@ backend/config.php
 vendor/
 node_modules/
 *.log
+storage/
